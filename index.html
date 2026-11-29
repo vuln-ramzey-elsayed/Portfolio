@@ -1,0 +1,718 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<title>Ramzey Elsayed</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: dark-first studio page. Split hero (statement + tilting 3D deck of real screenshots), tech marquee, featured case study, project grids by build type, process, stack, contact. Every project opens a case-study dialog. AR/EN + theme toggles. */
+:root{
+  --bg:#0A0E14; --bg2:#10161F; --card:#131A24; --ink:#EEF1F5; --muted:#8B96A5; --line:#222C38;
+  --accent:#FF6B4A; --accent-ink:#1B0904; --glow:#5EEAD4;
+  --f-display:"Alexandria","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F3F4F6; --bg2:#E9ECF0; --card:#FFFFFF; --ink:#111823; --muted:#5A6573; --line:#D7DCE2;
+  --accent:#E0482A; --accent-ink:#FFFFFF; --glow:#0F9F8C; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#F3F4F6; --bg2:#E9ECF0; --card:#FFFFFF; --ink:#111823; --muted:#5A6573; --line:#D7DCE2;
+  --accent:#E0482A; --accent-ink:#FFFFFF; --glow:#0F9F8C; color-scheme:light}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+#app[dir="ltr"]{font-family:"Alexandria",system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate}
+.arrow::after{content:"←";display:inline-block;transition:transform .25s}
+[dir="ltr"] .arrow::after{content:"→"}
+a:hover .arrow::after,button:hover .arrow::after{transform:translateX(-4px)}
+[dir="ltr"] a:hover .arrow::after,[dir="ltr"] button:hover .arrow::after{transform:translateX(4px)}
+
+/* progress + nav */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);inset-inline:0;height:2px;z-index:70;background:linear-gradient(90deg,var(--accent),var(--glow));transform-origin:var(--origin,right);transform:scaleX(var(--p,0))}
+[dir="ltr"] .progress{--origin:left}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-family:"Alexandria",sans-serif;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.brand b{color:var(--accent)}
+.links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.links a{display:block;text-decoration:none;font-size:14.5px;color:var(--muted);padding:6px 12px;border-radius:99px;transition:color .2s,background .2s}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--ink);background:var(--bg2)}
+.tools{display:flex;gap:8px;align-items:center}
+.tbtn{height:36px;min-width:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.tbtn svg{width:16px;height:16px}
+.tbtn:hover{border-color:var(--muted)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(520px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/56px 56px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/56px 56px;
+  mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);opacity:.9}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding-block:72px 64px}
+.status{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent);padding:6px 14px;border-radius:99px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 0 0 var(--glow);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--glow) 60%,transparent)}80%,100%{box-shadow:0 0 0 10px transparent}}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5.2vw,64px);line-height:1.22;margin:22px 0 20px;letter-spacing:-.015em;text-wrap:balance}
+h1 .name{background:linear-gradient(100deg,var(--accent),color-mix(in srgb,var(--accent) 50%,var(--glow)));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .rot{display:inline-block;color:var(--ink);border-bottom:4px solid var(--accent);line-height:1.1;animation:swap .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+h1 .soft{color:var(--muted);font-weight:600}
+.lede{max-width:56ch;color:var(--muted);font-size:17.5px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 10px 30px -12px var(--accent)}
+.btn svg{width:18px;height:18px}
+.load{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.load.d1{animation-delay:.08s}.load.d2{animation-delay:.16s}.load.d3{animation-delay:.24s}.load.d4{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* 3D deck */
+.deck{position:relative;aspect-ratio:4/3.2;max-width:100%;perspective:1400px}
+.deck-inner{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,6deg));transition:transform .4s ease-out}
+[dir="ltr"] .deck-inner{--ry:8deg}
+.slide{position:absolute;inset:8% 6% 14%;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 70px -30px #000;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s,filter .9s;cursor:pointer}
+.slide .sbar{display:flex;gap:5px;align-items:center;padding:8px 10px;background:var(--bg2);direction:ltr}
+.slide .sbar i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.slide .sbar span{margin-inline-start:8px;font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.slide img{display:block;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top}
+.slide[data-pos="0"]{transform:translateZ(60px);z-index:3}
+.slide[data-pos="1"]{transform:translate(-9%,9%) translateZ(0) rotate(-3deg);z-index:2;filter:brightness(.7)}
+.slide[data-pos="2"]{transform:translate(9%,16%) translateZ(-60px) rotate(3deg);z-index:1;filter:brightness(.5)}
+.deck-label{position:absolute;bottom:0;inset-inline-start:6%;display:flex;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.deck-label b{color:var(--ink);font-weight:600}
+.pips{display:flex;gap:6px}
+.pips button{width:22px;height:4px;border-radius:2px;border:0;padding:0;background:var(--line);cursor:pointer}
+.pips button.on{background:var(--accent)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.facts div{padding:22px 20px;border-inline-start:1px solid var(--line)}
+.facts div:first-child{border-inline-start:0}
+.facts strong{display:block;font-family:"Alexandria",sans-serif;font-size:clamp(28px,3.4vw,40px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.facts strong sup{font-size:.5em;color:var(--accent);vertical-align:top;margin-inline-start:2px}
+.facts span{font-size:14px;color:var(--muted)}
+
+/* marquee */
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding-block:18px;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:slide 38s linear infinite}
+.track span{font-family:var(--f-mono);font-size:15px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:44px}
+.track span::after{content:"✦";color:var(--accent);font-size:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:96px 0}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:10px;direction:ltr;justify-content:flex-end}
+[dir="ltr"] .eyebrow{justify-content:flex-start}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+h2{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4vw,46px);margin:0;line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.shead p{margin:0;color:var(--muted);max-width:44ch}
+
+/* featured */
+.featured{display:grid;grid-template-columns:1.25fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;position:relative}
+.featured .media{position:relative;background:var(--bg2);padding:28px 28px 0;display:flex;align-items:flex-end;overflow:hidden}
+.featured .media::after{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 22%,transparent),transparent);z-index:0}
+.featured .frame{position:relative;z-index:1;width:100%;border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.featured:hover .frame{transform:translateY(-6px)}
+.featured .info{padding:36px 34px;display:flex;flex-direction:column;gap:16px}
+.badge{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.featured h3{font-family:"Alexandria",sans-serif;font-size:clamp(28px,3.4vw,40px);margin:0;line-height:1.1}
+.featured p{margin:0;color:var(--muted)}
+
+.frame .sbar{display:flex;gap:5px;align-items:center;padding:9px 12px;background:var(--bg2);direction:ltr;border-bottom:1px solid var(--line)}
+.frame .sbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.frame .sbar span{margin-inline-start:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted);background:var(--card);padding:2px 10px;border-radius:6px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top}
+
+.group-h{display:flex;align-items:baseline;gap:14px;margin:64px 0 22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.group-h h3{font-family:var(--f-display);font-size:21px;margin:0}
+.group-h span{color:var(--muted);font-size:14px}
+.group-h .n{margin-inline-start:auto;font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;cursor:pointer;transform-style:preserve-3d;transition:transform .35s ease-out,border-color .3s,box-shadow .35s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 30px 60px -30px #000}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--cx,50%) var(--cy,0%),color-mix(in srgb,#fff 8%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card .frame{border-bottom:1px solid var(--line)}
+.card .frame img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .frame img{transform:scale(1.05)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.kicker{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);direction:ltr;text-align:end}
+[dir="ltr"] .kicker{text-align:start}
+.card h4{font-family:var(--f-display);font-size:19px;margin:0;line-height:1.35}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;direction:ltr}
+[dir="rtl"] .chips{justify-content:flex-end}
+.chip{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);padding:3px 9px;border-radius:6px;color:var(--ink);background:var(--bg2)}
+.more{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600}
+.more .arrow{color:var(--accent)}
+
+/* case studies */
+.cs-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.csf{font:inherit;font-size:14px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);padding:5px 14px;border-radius:99px;display:inline-flex;gap:8px;align-items:center;transition:background .2s,border-color .2s}
+.csf:hover{border-color:var(--muted)}
+.csf small{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.csf[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.csf[aria-pressed="true"] small{color:inherit;opacity:.75}
+.cs-wrap{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:start}
+.cs-list{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.cs-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:15px 14px;border-bottom:1px solid var(--line);position:relative;transition:background .2s;color:var(--ink)}
+.cs-row:hover{background:var(--bg2)}
+.cs-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cs-row::before{content:"";position:absolute;inset-block:-1px;inset-inline-start:0;width:3px;background:var(--accent);transform:scaleY(0);transition:transform .25s}
+.cs-row[aria-current="true"]{background:var(--card)}
+.cs-row[aria-current="true"]::before{transform:scaleY(1)}
+.cs-row b{font-family:var(--f-display);font-size:18px;font-weight:600;line-height:1.35;padding-inline-start:8px}
+.cs-row .kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;direction:ltr}
+.cs-row .dom{grid-column:1/-1;font-family:var(--f-mono);font-size:12.5px;color:var(--muted);direction:ltr;text-align:end;padding-inline-start:8px}
+[dir="ltr"] .cs-row .dom{text-align:start}
+.cs-row[hidden]{display:none}
+.cs-panel{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-width:0;animation:csin .35s ease both}
+@keyframes csin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cs-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:24px 28px 20px}
+.cs-top h3{font-family:"Alexandria",sans-serif;font-size:clamp(26px,3.2vw,36px);margin:4px 0 0;line-height:1.15}
+.cs-visit{font-weight:600;font-size:15px;text-decoration:none;color:var(--accent);border-bottom:2px solid currentColor;padding-bottom:1px;white-space:nowrap}
+.cs-panel .frame{border-block:1px solid var(--line)}
+.cs-nums{display:flex;flex-wrap:wrap;gap:10px 40px;padding:20px 28px 0;align-items:flex-end}
+.cs-nums div{display:flex;align-items:baseline;gap:8px}
+.cs-nums strong{font-family:"Alexandria",sans-serif;font-size:32px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+.cs-nums span{font-size:14px;color:var(--muted)}
+.cs-nums .ph{border:1.5px dashed var(--accent);border-radius:8px;padding:2px 10px;color:var(--accent);font-size:13.5px}
+.cs-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding:24px 28px}
+.cs-cols h4{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px;font-weight:600}
+.cs-cols p{margin:0;font-size:15.5px}
+.cs-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 28px 20px;border-top:1px solid var(--line)}
+@media (max-width:980px){
+  .cs-wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+  .cs-list{position:static;flex-direction:row;overflow-x:auto;border-top:0;gap:8px;padding-bottom:6px}
+  .cs-row{flex:none;min-width:168px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .cs-row::before{display:none}
+  .cs-row[aria-current="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .cs-cols{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+@media (max-width:680px){.cs-top,.cs-cols,.cs-foot,.cs-nums{padding-inline:18px}}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rv-card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.rv-open{all:unset;display:block;cursor:zoom-in;line-height:0;background:#333;position:relative}
+.rv-open:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.rv-open img{display:block;width:100%;height:auto;aspect-ratio:1085/302;transition:transform .5s ease}
+.rv-open:hover img{transform:scale(1.02)}
+.rv-open{overflow:hidden}
+.rv-cap{padding:14px 20px 16px;display:flex;flex-direction:column;gap:2px;font-size:14px}
+.rv-cap b{font-family:var(--f-display);font-size:16px}
+.rv-cap span{color:var(--muted)}
+.rv-sum{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:28px;justify-content:center;gap:10px}
+.rv-sum strong{font-family:"Alexandria",sans-serif;font-size:clamp(40px,6vw,64px);line-height:1;font-weight:800}
+.rv-sum p{margin:0;font-size:17px;max-width:30ch}
+.rv-sum .btn{align-self:flex-start;margin-top:8px;background:var(--accent-ink);color:var(--accent);border-color:var(--accent-ink)}
+#revDlg{width:min(1100px,calc(100% - 24px));padding:0;background:#333;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+#revDlg img{display:block;width:100%;height:auto}
+#revDlg .close{position:absolute;top:10px;inset-inline-start:10px;float:none;margin:0}
+@media (max-width:760px){.rev{grid-template-columns:minmax(0,1fr)}}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.step{padding:28px 24px 0 0;position:relative}
+[dir="rtl"] .step{padding:28px 0 0 24px}
+.step::before{counter-increment:s;content:"0" counter(s);font-family:var(--f-mono);font-size:13px;color:var(--accent);display:block;margin-bottom:14px}
+.step::after{content:"";position:absolute;top:-4px;inset-inline-start:0;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.step h3{font-family:var(--f-display);font-size:19px;margin:0 0 8px}
+.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.sk .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.sk .ic svg{width:20px;height:20px}
+.sk h3{font-family:var(--f-display);font-size:19px;margin:0}
+.sk p{margin:0;color:var(--muted);font-size:15px}
+
+/* contact */
+.contact{margin-block:110px 48px;position:relative;overflow:hidden;border-radius:28px;border:1px solid var(--line);background:var(--card);padding:clamp(32px,6vw,72px);text-align:center;isolation:isolate}
+.contact::before{content:"";position:absolute;inset:-40% -10% auto;height:120%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 22%,transparent),transparent)}
+.contact h2{font-size:clamp(32px,5.4vw,64px)}
+.contact p{color:var(--muted);margin:16px auto 0;max-width:46ch;font-size:17px}
+.contact .cta{justify-content:center}
+.phone{display:inline-flex;align-items:center;gap:10px;margin-top:22px;font-family:var(--f-mono);font-size:15px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:8px 8px 8px 14px;direction:ltr}
+.phone button{border:1px solid var(--line);background:var(--bg2);border-radius:7px;padding:4px 10px;font-size:12px;cursor:pointer;font-family:var(--f-body)}
+footer{padding-block:0 44px;color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* dialog */
+dialog{width:min(960px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:color-mix(in srgb,#000 65%,transparent);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.dlg-media{background:var(--bg2);padding:24px 24px 0}
+.dlg-media .frame{border-radius:12px 12px 0 0;overflow:hidden;border:1px solid var(--line);border-bottom:0}
+.dlg-body{padding:28px clamp(20px,4vw,40px) 34px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
+.dlg-body h3{font-family:"Alexandria",sans-serif;font-size:30px;margin:6px 0 10px;line-height:1.15}
+.dlg-body p{color:var(--muted);margin:0 0 18px}
+.dlg-body h5{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-family:var(--f-mono)}
+.feats{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.feats li{display:flex;gap:10px}
+.feats li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;border-radius:2px;background:var(--accent)}
+.side{display:flex;flex-direction:column;gap:22px}
+.close{position:sticky;top:12px;float:inline-end;margin:12px 12px -48px 0;z-index:2;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:18px;line-height:1}
+[dir="rtl"] .close{margin:12px 0 -48px 12px}
+
+/* scroll reveal (progressive) */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
+  }
+}
+@keyframes rv{from{transform:translateY(40px) scale(.98)}to{transform:none}}
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:48px}
+  .deck{max-width:560px;width:100%;margin-inline:auto}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .featured{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .links{display:none}
+}
+@media (max-width:680px){
+  .grid,.stack,.steps{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(3){border-inline-start:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .dlg-body{grid-template-columns:minmax(0,1fr)}
+  .featured .info{padding:26px 22px}
+  .featured .media{padding:18px 18px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+
+<div id="app" dir="rtl" lang="ar">
+<div class="progress" id="progress"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" dir="ltr">Portfolio<b>.</b></a>
+    <ul class="links">
+      <li><a href="#work" data-i18n="nav_work">الأعمال</a></li>
+      <li><a href="#cases" data-i18n="nav_cases">دراسات الحالة</a></li>
+      <li><a href="#reviews" data-i18n="nav_reviews">آراء العملاء</a></li>
+      <li><a href="#process" data-i18n="nav_process">طريقة العمل</a></li>
+      <li><a href="#stack" data-i18n="nav_stack">التقنيات</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
+    </ul>
+    <div class="tools">
+      <button class="tbtn" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <button class="tbtn" id="themeBtn" type="button" aria-label="Toggle theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="status load"><i></i><span data-i18n="status">متاح لمشاريع جديدة</span></span>
+      <h1 class="load d1">
+        <span data-i18n="h_pre">أنا</span> <span class="name" data-i18n="h_name">رمزي السيد،</span><br>
+        <span class="soft" data-i18n="h_role">مطوّر Full-Stack أبني</span>
+        <span class="rot" id="rot">منصات SaaS</span><br>
+        <span data-i18n="h_tail">تعمل من قاعدة البيانات حتى صفحة الدفع.</span>
+      </h1>
+      <p class="lede load d2" data-i18n="lede">أطوّر منصات SaaS ومتاجر إلكترونية ومنصات إعلانات ومواقع شركات لعملاء في السعودية وأمريكا ومصر. أكتب أنظمة مخصصة بـ PHP و Next.js، وأبني على WordPress عندما يكون هو الخيار الأنسب للعميل.</p>
+      <div class="cta load d3">
+        <a class="btn primary" href="#work"><span data-i18n="cta_work">شاهد الأعمال</span><span class="arrow"></span></a>
+        <a class="btn" href="https://wa.me/201121599368" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>
+          <span data-i18n="cta_wa">تواصل واتساب</span></a>
+      </div>
+    </div>
+
+    <div class="deck load d4" id="deck">
+      <div class="deck-inner" id="deckInner"></div>
+      <div class="deck-label"><span class="pips" id="pips"></span><b id="deckName">DripUp</b></div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="facts">
+    <div><strong data-count="7">7</strong><span data-i18n="f1">مشاريع منشورة</span></div>
+    <div><strong data-count="3">3</strong><span data-i18n="f2">أسواق: السعودية، أمريكا، مصر</span></div>
+    <div><strong data-count="4">4</strong><span data-i18n="f3">لغات في موقع واحد</span></div>
+    <div><strong><span data-count="600">600</span><sup>+</sup></strong><span data-i18n="f4">منتج في متجر واحد</span></div>
+  </div></div>
+
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+</section>
+
+<main class="wrap">
+  <section id="work">
+    <div class="shead rv">
+      <div><span class="eyebrow">Selected work · 2025–2026</span><h2 data-i18n="work_t">مشاريع منشورة يستخدمها عملاء حقيقيون</h2></div>
+      <p data-i18n="work_p">اضغط على أي مشروع لتشاهد تفاصيله: ماذا يفعل، وما الذي بنيته فيه، والتقنيات المستخدمة.</p>
+    </div>
+
+    <div id="featured"></div>
+
+    <div class="group-h rv"><h3 data-i18n="g1">منصات بكود مخصص</h3><span data-i18n="g1s">Backend و Frontend من الصفر</span><span class="n mono">04</span></div>
+    <div class="grid" id="gCustom"></div>
+
+    <div class="group-h rv"><h3 data-i18n="g2">مواقع WordPress</h3><span data-i18n="g2s">قوالب وإضافات مخصصة</span><span class="n mono">03</span></div>
+    <div class="grid" id="gWp"></div>
+  </section>
+
+  <section id="cases">
+    <div class="shead rv">
+      <div><span class="eyebrow">Case studies</span><h2 data-i18n="cs_t">دراسات حالة</h2></div>
+      <p data-i18n="cs_p">لكل مشروع: المشكلة، وما نفّذته، والمخرجات. صفِّ حسب النوع أو التقنية.</p>
+    </div>
+    <div class="cs-filters" id="csFilters" role="group"></div>
+    <div class="cs-wrap">
+      <div class="cs-list" id="csList" role="list"></div>
+      <article class="cs-panel" id="csPanel" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="shead rv">
+      <div><span class="eyebrow">Client reviews</span><h2 data-i18n="rv_t">آراء العملاء</h2></div>
+      <p data-i18n="rv_p">تقييمات حقيقية من عملاء بعد تسليم المشاريع. اضغط على أي تقييم لتكبيره.</p>
+    </div>
+    <div class="rev" id="revGrid"></div>
+  </section>
+
+  <section id="process">
+    <div class="shead rv"><div><span class="eyebrow">Process</span><h2 data-i18n="proc_t">من الفكرة إلى موقع يعمل</h2></div></div>
+    <div class="steps">
+      <div class="step rv"><h3 data-i18n="s1t">فهم المتطلبات</h3><p data-i18n="s1p">أسمع فكرتك وأحدد معك المستخدمين والمزايا الأساسية والميزانية.</p></div>
+      <div class="step rv"><h3 data-i18n="s2t">التخطيط والتصميم</h3><p data-i18n="s2p">أصمم قاعدة البيانات وهيكل الصفحات والواجهات قبل أول سطر كود.</p></div>
+      <div class="step rv"><h3 data-i18n="s3t">البناء والاختبار</h3><p data-i18n="s3p">أبني الـ Backend والـ Frontend، وأختبر على الموبايل والكمبيوتر وبكل اللغات.</p></div>
+      <div class="step rv"><h3 data-i18n="s4t">الإطلاق والدعم</h3><p data-i18n="s4p">أرفع الموقع على الاستضافة والدومين، وأتابع معك بعد الإطلاق.</p></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="shead rv"><div><span class="eyebrow">Stack</span><h2 data-i18n="stack_t">التقنيات التي أستخدمها</h2></div></div>
+    <div class="stack">
+      <div class="sk rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+        <h3>Backend</h3><p data-i18n="k1">أنظمة مخصصة ومنصات SaaS، لوحات تحكم، حسابات وصلاحيات، بحث بالفلاتر، وربط بخدمات الدفع والذكاء الاصطناعي.</p>
+        <div class="chips"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">REST APIs</span><span class="chip">Stripe</span><span class="chip">AI / OCR</span></div></div>
+      <div class="sk rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg></span>
+        <h3>Frontend</h3><p data-i18n="k2">واجهات متجاوبة وسريعة، بالعربية من اليمين لليسار وبعدة لغات.</p>
+        <div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">JavaScript</span><span class="chip">CSS</span><span class="chip">i18n / RTL</span></div></div>
+      <div class="sk rv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.5 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></span>
+        <h3 data-i18n="k3t">CMS والتسليم</h3><p data-i18n="k3">قوالب وإضافات WordPress مخصصة، تحسين لمحركات البحث، ونشر على الاستضافة.</p>
+        <div class="chips"><span class="chip">WordPress</span><span class="chip">Elementor</span><span class="chip">SEO</span><span class="chip">Cloudflare</span></div></div>
+    </div>
+  </section>
+
+  <section class="contact rv" id="contact">
+    <span class="eyebrow" style="justify-content:center">Let's build</span>
+    <h2 data-i18n="c_t">عندك مشروع؟ خلّينا نبنيه.</h2>
+    <p data-i18n="c_p">أرسل فكرتك على واتساب، وسأرد عليك بخطة وتكلفة تقريبية.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://wa.me/201121599368" target="_blank" rel="noopener"><span data-i18n="c_btn">ابدأ محادثة على واتساب</span><span class="arrow"></span></a>
+    </div>
+    <div class="phone"><span id="phoneNum">+20 112 159 9368</span><button type="button" id="copyBtn" data-i18n="copy">نسخ</button></div>
+  </section>
+
+  <footer><span data-i18n="foot">© 2026 رمزي السيد محمد</span><span class="mono">Ramzey Elsayed Mohamed · Full-Stack Developer</span></footer>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle">
+  <button class="close" id="dClose" type="button" aria-label="Close">✕</button>
+  <div class="dlg-media"><div class="frame"><div class="sbar"><i></i><i></i><i></i><span id="dUrl"></span></div><img id="dImg" alt=""></div></div>
+  <div class="dlg-body">
+    <div>
+      <span class="kicker" id="dKick"></span>
+      <h3 id="dTitle"></h3>
+      <p id="dDesc"></p>
+      <h5 data-i18n="d_built">What I built</h5>
+      <ul class="feats" id="dFeats"></ul>
+    </div>
+    <div class="side">
+      <div><h5>Stack</h5><div class="chips" id="dChips"></div></div>
+      <div><h5 data-i18n="d_type">Type</h5><div id="dType" style="font-weight:600"></div></div>
+      <a class="btn primary" id="dVisit" target="_blank" rel="noopener" style="justify-content:center"><span data-i18n="visit">زيارة الموقع</span><span class="arrow"></span></a>
+    </div>
+  </div>
+</dialog>
+<dialog id="revDlg" aria-label="Review">
+  <button class="close" id="revClose" type="button" aria-label="Close">✕</button>
+  <img id="revBig" alt="">
+</dialog>
+</div>
+
+<script>
+const P=[
+ {id:"dripup",url:"dripup.sa",cat:"custom",feat:true,stack:["PHP","AI / OCR","SaaS","AR / EN"],
+  kick:"SaaS · AI lead capture · KSA",
+  ar:{t:"DripUp",d:"منصة SaaS للشركات المشاركة في المعارض: يصوّر الموظف بطاقة العمل، والذكاء الاصطناعي يحوّلها لعميل محتمل، والفريق يتابعه حتى إتمام الصفقة.",
+    f:["استخراج بيانات بطاقات العمل من الصورة بالذكاء الاصطناعي","مساحة عمل مستقلة لكل شركة، يضيف المدير فيها الفريق","متابعة كل عميل محتمل حتى إتمام الصفقة","خطط اشتراك، وطلب عرض توضيحي، وعربي وإنجليزي"]},
+  en:{t:"DripUp",d:"A SaaS platform for trade-show exhibitors: staff snap a business card, AI turns it into a lead, and the team follows it through to a closed deal.",
+    f:["AI extraction of contact details from business-card photos","A separate workspace per company, where managers add their team","Lead tracking through to deal closure","Subscription plans, demo requests, Arabic and English"]}},
+ {id:"alsaeedah",url:"alsaeedah.us",cat:"custom",stack:["Next.js","React","Stripe","i18n"],kick:"E-commerce · Dearborn, MI",
+  ar:{t:"متجر السعيدة",d:"متجر إلكتروني كامل لمنتجات يمنية وشرق أوسطية، يبيع ويشحن داخل الولايات المتحدة.",
+    f:["أكثر من 600 منتج في 12 تصنيف، مع أحجام مختلفة للمنتج الواحد","بحث في المنتجات، وسلة مشتريات، ودفع عبر Stripe","واجهة بالإنجليزية والعربية","محسّن لمحركات البحث والمشاركة على السوشيال"]},
+  en:{t:"Al Saeedah Store",d:"A full online store for Yemeni and Middle Eastern products, selling and shipping across the United States.",
+    f:["600+ products in 12 categories, with size variants","Product search, cart and Stripe checkout","English and Arabic storefront","SEO and social sharing built in"]}},
+ {id:"dripart",url:"dripart.sa",cat:"custom",stack:["PHP","MySQL","AR / EN"],kick:"Agency platform · Riyadh",
+  ar:{t:"دريب آرت",d:"موقع شركة تقنية سعودية تقدّم أنظمة إدارية ومالية وأنظمة تذاكر ومواقع وتصميم.",
+    f:["صفحات خدمات وأعمال وقطاعات ومدونة ووظائف","تسجيل دخول للعملاء، وإدارة للمحتوى","عربي وإنجليزي مع تبديل اللغة"]},
+  en:{t:"Drip Art",d:"Website for a Saudi tech company offering admin, finance and ticketing systems, websites and design.",
+    f:["Services, work, industries, blog and careers pages","Client login and content management","Arabic and English with a language switch"]}},
+ {id:"titans10",url:"titans10.com",cat:"custom",stack:["PHP","MySQL","Admin panel"],kick:"Listings platform · Arish, Sinai",
+  ar:{t:"سكن العريش",d:"منصة إعلانات سكن مجانية لطلاب ومغتربي العريش، تجمع الغرف والشقق وطلبات شريك السكن في مكان واحد.",
+    f:["بحث بفلاتر: المدينة، الحي (14 منطقة)، النوع، المدة، القرب من الجامعة، والسعر","نشر إعلان بدون حساب، وصفحة لإدارة إعلاناتك","لوحة تحكم للإدارة"]},
+  en:{t:"Arish Housing",d:"A free housing listings platform for students in Arish, bringing rooms, shared flats and roommate requests into one place.",
+    f:["Filters for city, 14 districts, type, duration, nearby university and price","Post a listing without an account, and manage your listings","Admin dashboard"]}},
+ {id:"certified",url:"certified.aero",cat:"wp",stack:["WordPress","Custom theme","4 languages"],kick:"Private aviation · Global",
+  ar:{t:"Certified Jets",d:"موقع شركة تأجير وبيع وإدارة طائرات خاصة، لعملاء في أمريكا والخليج وأوروبا وأفريقيا.",
+    f:["4 لغات: الإنجليزية والعربية والفرنسية والإسبانية","كتالوج طائرات حسب الفئة، وطائرات للبيع، وطلب عرض سعر","بوابة دخول للأعضاء ومقالات إرشادية"]},
+  en:{t:"Certified Jets",d:"Website for a private jet charter, sales and management company serving clients across the US, Gulf, Europe and Africa.",
+    f:["Four languages: English, Arabic, French and Spanish","Aircraft catalog by category, aircraft for sale, quote requests","Members portal and SEO guides"]}},
+ {id:"masaak",url:"masaak.com",cat:"wp",stack:["WordPress","Elementor","Custom plugin"],kick:"Real estate · Al-Ahsa",
+  ar:{t:"منصة مسعاك العقارية",d:"منصة إعلانات عقارية للأفراد والشركات في الأحساء، تجاوزت مليون زيارة.",
+    f:["تصنيفات للعقارات وإعلانات مميزة","حسابات لإضافة عقار وطلب تصوير","إضافة تقييمات مخصصة، وصفحات للشركاء والوسطاء"]},
+  en:{t:"Masaak Real Estate",d:"A real-estate listings platform for individuals and companies in Al-Ahsa, with over a million visits.",
+    f:["Property categories and featured listings","User accounts to add properties and book photography","Custom reviews plugin, partner and broker pages"]}},
+ {id:"brilliant",url:"brilliantoglobal.com",cat:"wp",stack:["WordPress","Elementor","TranslatePress"],kick:"Construction & events · KSA",
+  ar:{t:"رونق التنظيم العالمية",d:"موقع تعريفي لشركة سعودية في الإنشاءات والبنية التحتية وتنظيم الفعاليات.",
+    f:["صفحات الخدمات ومن نحن والتواصل","نموذج تواصل وزر واتساب","دعم الترجمة عبر TranslatePress"]},
+  en:{t:"Rawnaq Global",d:"Company website for a Saudi construction, infrastructure and events firm.",
+    f:["Services, about and contact pages","Contact form and WhatsApp button","Translation via TranslatePress"]}}
+];
+const T={
+ ar:{nav_work:"الأعمال",nav_process:"طريقة العمل",nav_stack:"التقنيات",nav_contact:"تواصل",status:"متاح لمشاريع جديدة",
+  h_pre:"أنا",h_name:"رمزي السيد،",h_role:"مطوّر Full-Stack أبني",h_tail:"تعمل من قاعدة البيانات حتى صفحة الدفع.",
+  rot:["منصات SaaS","متاجر إلكترونية","لوحات تحكم","منصات إعلانات","مواقع شركات"],
+  lede:"أطوّر منصات SaaS ومتاجر إلكترونية ومنصات إعلانات ومواقع شركات لعملاء في السعودية وأمريكا ومصر. أكتب أنظمة مخصصة بـ PHP و Next.js، وأبني على WordPress عندما يكون هو الخيار الأنسب للعميل.",
+  cta_work:"شاهد الأعمال",cta_wa:"تواصل واتساب",f1:"مشاريع منشورة",f2:"أسواق: السعودية، أمريكا، مصر",f3:"لغات في موقع واحد",f4:"منتج في متجر واحد",
+  work_t:"مشاريع منشورة يستخدمها عملاء حقيقيون",work_p:"اضغط على أي مشروع لتشاهد تفاصيله: ماذا يفعل، وما الذي بنيته فيه، والتقنيات المستخدمة.",
+  g1:"منصات بكود مخصص",g1s:"Backend و Frontend من الصفر",g2:"مواقع WordPress",g2s:"قوالب وإضافات مخصصة",
+  proc_t:"من الفكرة إلى موقع يعمل",s1t:"فهم المتطلبات",s1p:"أسمع فكرتك وأحدد معك المستخدمين والمزايا الأساسية والميزانية.",s2t:"التخطيط والتصميم",s2p:"أصمم قاعدة البيانات وهيكل الصفحات والواجهات قبل أول سطر كود.",s3t:"البناء والاختبار",s3p:"أبني الـ Backend والـ Frontend، وأختبر على الموبايل والكمبيوتر وبكل اللغات.",s4t:"الإطلاق والدعم",s4p:"أرفع الموقع على الاستضافة والدومين، وأتابع معك بعد الإطلاق.",
+  stack_t:"التقنيات التي أستخدمها",k1:"أنظمة مخصصة ومنصات SaaS، لوحات تحكم، حسابات وصلاحيات، بحث بالفلاتر، وربط بخدمات الدفع والذكاء الاصطناعي.",k2:"واجهات متجاوبة وسريعة، بالعربية من اليمين لليسار وبعدة لغات.",k3t:"CMS والتسليم",k3:"قوالب وإضافات WordPress مخصصة، تحسين لمحركات البحث، ونشر على الاستضافة.",
+  c_t:"عندك مشروع؟ خلّينا نبنيه.",c_p:"أرسل فكرتك على واتساب، وسأرد عليك بخطة وتكلفة تقريبية.",c_btn:"ابدأ محادثة على واتساب",copy:"نسخ",copied:"تم النسخ",foot:"© 2026 رمزي السيد محمد",
+  details:"تفاصيل المشروع",visit:"زيارة الموقع",featured:"المشروع الأبرز",d_built:"ما الذي بنيته",d_type:"نوع البناء",custom:"كود مخصص",wp:"WordPress"},
+ en:{nav_work:"Work",nav_process:"Process",nav_stack:"Stack",nav_contact:"Contact",status:"Available for new projects",
+  h_pre:"I'm",h_name:"Ramzey Elsayed,",h_role:"a full-stack developer building",h_tail:"that work from the database to checkout.",
+  rot:["SaaS platforms","online stores","admin dashboards","listings platforms","company websites"],
+  lede:"I build SaaS platforms, e-commerce stores, listings platforms and company websites for clients in Saudi Arabia, the US and Egypt. I write custom systems in PHP and Next.js, and use WordPress when it is the right fit for the client.",
+  cta_work:"See the work",cta_wa:"WhatsApp me",f1:"Live projects",f2:"Markets: KSA, US, Egypt",f3:"Languages on one site",f4:"Products in one store",
+  work_t:"Live projects used by real clients",work_p:"Open any project to see what it does, what I built and the stack behind it.",
+  g1:"Custom-code platforms",g1s:"Backend and frontend from scratch",g2:"WordPress websites",g2s:"Custom themes and plugins",
+  proc_t:"From idea to a working site",s1t:"Requirements",s1p:"I listen to your idea and define the users, core features and budget with you.",s2t:"Plan & design",s2p:"I design the database, page structure and interfaces before the first line of code.",s3t:"Build & test",s3p:"I build the backend and frontend and test on mobile, desktop and every language.",s4t:"Launch & support",s4p:"I deploy to your hosting and domain, and stay with you after launch.",
+  stack_t:"Tools I work with",k1:"Custom systems and SaaS platforms, dashboards, accounts and permissions, filtered search, payment and AI integrations.",k2:"Fast, responsive interfaces in Arabic RTL and multiple languages.",k3t:"CMS & delivery",k3:"Custom WordPress themes and plugins, SEO, and deployment.",
+  c_t:"Got a project? Let's build it.",c_p:"Send me your idea on WhatsApp and I'll reply with a plan and a rough estimate.",c_btn:"Start a WhatsApp chat",copy:"Copy",copied:"Copied",foot:"© 2026 Ramzey Elsayed Mohamed",
+  details:"View details",visit:"Visit site",featured:"Featured project",d_built:"What I built",d_type:"Build type",custom:"Custom code",wp:"WordPress"}
+};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let L=store.get("pf-lang")==="en"?"en":"ar";
+const app=document.getElementById("app"),$=s=>document.querySelector(s);
+const frame=p=>`<div class="frame"><div class="sbar"><i></i><i></i><i></i><span>${p.url}</span></div><img src="shots/${p.id}.webp" alt="${p[L].t}" loading="lazy"></div>`;
+const chips=p=>`<div class="chips">${p.stack.map(s=>`<span class="chip">${s}</span>`).join("")}</div>`;
+
+function render(){
+  const t=T[L];
+  app.dir=L==="ar"?"rtl":"ltr";app.lang=L;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t[el.dataset.i18n];if(typeof v==="string")el.textContent=v});
+  $("#langBtn").textContent=L==="ar"?"EN":"عربي";
+  const f=P[0];
+  $("#featured").innerHTML=`<article class="featured rv" data-id="${f.id}" tabindex="0" role="button" aria-label="${f[L].t}">
+    <div class="media">${frame(f)}</div>
+    <div class="info"><span class="badge">${t.featured}</span><span class="kicker">${f.kick}</span><h3>${f[L].t}</h3><p>${f[L].d}</p>
+    <ul class="feats">${f[L].f.slice(0,3).map(x=>`<li>${x}</li>`).join("")}</ul>${chips(f)}
+    <div class="more"><span>${t.details}</span><span class="arrow"></span></div></div></article>`;
+  const card=p=>`<article class="card rv" data-id="${p.id}" tabindex="0" role="button" aria-label="${p[L].t}">${frame(p)}
+    <div class="body"><span class="kicker">${p.kick}</span><h4>${p[L].t}</h4><p>${p[L].d}</p>${chips(p)}
+    <div class="more"><span>${t.details}</span><span class="arrow"></span></div></div></article>`;
+  $("#gCustom").innerHTML=P.filter(p=>p.cat==="custom"&&!p.feat).map(card).join("");
+  $("#gWp").innerHTML=P.filter(p=>p.cat==="wp").map(card).join("");
+  rotI=0;$("#rot").textContent=t.rot[0];
+  buildDeck();bindCards();renderCases();renderReviews();
+}
+
+/* deck */
+const deckIds=["dripup","alsaeedah","titans10","certified","dripart","masaak","brilliant"];
+let deckI=0,deckTimer;
+function buildDeck(){
+  const inner=$("#deckInner");
+  inner.innerHTML=deckIds.map(id=>{const p=P.find(x=>x.id===id);return `<div class="slide" data-id="${id}"><div class="sbar"><i></i><i></i><i></i><span>${p.url}</span></div><img src="shots/${id}.webp" alt="${p[L].t}"></div>`}).join("");
+  $("#pips").innerHTML=deckIds.map((_,i)=>`<button type="button" aria-label="${i+1}"></button>`).join("");
+  $("#pips").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{deckI=i;layDeck();restart()});
+  inner.querySelectorAll(".slide").forEach(s=>s.onclick=()=>open(s.dataset.id));
+  layDeck();restart();
+}
+function layDeck(){
+  const n=deckIds.length;
+  $("#deckInner").querySelectorAll(".slide").forEach((s,i)=>{const pos=(i-deckI+n)%n;s.dataset.pos=pos<3?pos:"x";s.style.opacity=pos<3?1:0;s.style.pointerEvents=pos===0?"auto":"none"});
+  $("#pips").querySelectorAll("button").forEach((b,i)=>b.classList.toggle("on",i===deckI));
+  $("#deckName").textContent=P.find(x=>x.id===deckIds[deckI])[L].t;
+}
+function restart(){clearInterval(deckTimer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)deckTimer=setInterval(()=>{deckI=(deckI+1)%deckIds.length;layDeck()},3800)}
+const deck=$("#deck");
+if(matchMedia("(pointer:fine)").matches){
+  deck.addEventListener("pointermove",e=>{const r=deck.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    $("#deckInner").style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg)`});
+  deck.addEventListener("pointerleave",()=>$("#deckInner").style.transform="");
+  const hero=$(".hero");
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();hero.style.setProperty("--mx",(e.clientX-r.left)+"px");hero.style.setProperty("--my",(e.clientY-r.top)+"px")});
+}
+
+/* rotating word */
+let rotI=0;
+setInterval(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=$("#rot"),w=T[L].rot;rotI=(rotI+1)%w.length;r.textContent=w[rotI];r.style.animation="none";r.offsetWidth;r.style.animation=""},2600);
+
+/* cards: tilt + open */
+function bindCards(){
+  document.querySelectorAll(".card,.featured").forEach(c=>{
+    c.onclick=()=>open(c.dataset.id);
+    c.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(c.dataset.id)}};
+    if(c.classList.contains("card")&&matchMedia("(pointer:fine)").matches){
+      c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+        c.style.transform=`perspective(900px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-4px)`;c.style.setProperty("--cx",x*100+"%");c.style.setProperty("--cy",y*100+"%")};
+      c.onpointerleave=()=>c.style.transform="";
+    }
+  });
+}
+
+/* dialog */
+const dlg=$("#dlg");
+function open(id){
+  const p=P.find(x=>x.id===id),t=T[L],d=p[L];
+  $("#dUrl").textContent=p.url;$("#dImg").src=`shots/${p.id}.webp`;$("#dImg").alt=d.t;
+  $("#dKick").textContent=p.kick;$("#dTitle").textContent=d.t;$("#dDesc").textContent=d.d;
+  $("#dFeats").innerHTML=d.f.map(x=>`<li>${x}</li>`).join("");
+  $("#dChips").innerHTML=p.stack.map(s=>`<span class="chip">${s}</span>`).join("");
+  $("#dType").textContent=t[p.cat];$("#dVisit").href="https://"+p.url+"/";
+  dlg.showModal();
+}
+$("#dClose").onclick=()=>dlg.close();
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+/* toggles */
+$("#langBtn").onclick=()=>{L=L==="ar"?"en":"ar";store.set("pf-lang",L);render()};
+$("#themeBtn").onclick=()=>{const root=document.documentElement;const cur=root.dataset.theme||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");root.dataset.theme=cur==="dark"?"light":"dark"};
+
+/* copy */
+$("#copyBtn").onclick=()=>{const b=$("#copyBtn"),n=$("#phoneNum");
+  navigator.clipboard.writeText(n.textContent.replace(/\s/g,"")).then(()=>{b.textContent=T[L].copied;setTimeout(()=>b.textContent=T[L].copy,1500)})
+  .catch(()=>{const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r)})};
+
+/* marquee */
+const tech=["PHP","MySQL","Next.js","React","Stripe","WordPress","Elementor","AI / OCR","REST APIs","i18n / RTL","SEO","Cloudflare","JavaScript"];
+$("#track").innerHTML=[...tech,...tech].map(x=>`<span>${x}</span>`).join("");
+
+/* progress + active nav */
+const prog=$("#progress");
+addEventListener("scroll",()=>{const h=document.documentElement;prog.style.setProperty("--p",h.scrollTop/(h.scrollHeight-h.clientHeight||1))},{passive:true});
+const navLinks=[...document.querySelectorAll(".links a")];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["work","cases","reviews","process","stack","contact"].forEach(id=>io.observe(document.getElementById(id)));
+
+/* count-up (values are final at rest; animates once when seen) */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const el=e.target,end=+el.dataset.count,t0=performance.now();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const step=now=>{const k=Math.min(1,(now-t0)/1100);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll("[data-count]").forEach(el=>co.observe(el));
+
+/* case studies. Problem text is phrased from each project's description; review before publishing. */
+Object.assign(T.ar,{nav_cases:"دراسات الحالة",cs_t:"دراسات حالة",cs_p:"لكل مشروع: المشكلة، وما نفّذته، والمخرجات. صفِّ حسب النوع أو التقنية.",
+ cs_prob:"المشكلة",cs_build:"التنفيذ",cs_out:"المخرجات",
+ fl_all:"الكل",fl_custom:"كود مخصص",fl_wp:"WordPress",fl_ai:"ذكاء اصطناعي",fl_multi:"متعدد اللغات"});
+Object.assign(T.en,{nav_cases:"Case studies",cs_t:"Case studies",cs_p:"For each project: the problem, what I built, and the outcome. Filter by type or technology.",
+ cs_prob:"Problem",cs_build:"What I built",cs_out:"Outcome",
+ fl_all:"All",fl_custom:"Custom code",fl_wp:"WordPress",fl_ai:"AI",fl_multi:"Multilingual"});
+const CS={
+ dripup:{tags:["custom","PHP","ai","multi"],nums:null,
+  ar:{p:"الشركات المشاركة في المعارض تجمع بطاقات عمل كثيرة، ويصعب تحويلها إلى عملاء محتملين ومتابعتهم حتى إتمام الصفقة.",b:["يصوّر الموظف بطاقة العمل، والذكاء الاصطناعي يستخرج بياناتها من الصورة","مساحة عمل لكل شركة، يضيف المدير فيها الفريق ويتابع العملاء","خطط اشتراك وطلب عرض توضيحي"],o:["منصة SaaS منشورة بالعربية والإنجليزية","تدفق كامل: التقاط، تحويل إلى عميل محتمل، متابعة الفريق"]},
+  en:{p:"Companies at trade shows collect many business cards, and turning them into leads and following them to a closed deal is hard.",b:["Staff photograph a card and AI extracts its details from the image","A workspace per company where the manager adds the team and tracks leads","Subscription plans and demo requests"],o:["A live SaaS platform in Arabic and English","An end-to-end flow: capture, convert to lead, team follow-up"]}},
+ alsaeedah:{tags:["custom","Next.js","Stripe","multi"],nums:[["600+",{ar:"منتج",en:"products"}],["12",{ar:"تصنيف",en:"categories"}]],
+  ar:{p:"بيع منتجات يمنية وشرق أوسطية وشحنها داخل الولايات المتحدة عبر متجر إلكتروني كامل.",b:["كتالوج بأحجام مختلفة للمنتج الواحد، وبحث في المنتجات","سلة مشتريات ودفع عبر Stripe","واجهة بالإنجليزية والعربية، ومحسّنة لمحركات البحث"],o:["متجر منشور يخدم السوق الأمريكي","كتالوج منظم في 12 تصنيفاً"]},
+  en:{p:"Selling Yemeni and Middle Eastern products and shipping them across the United States through a complete online store.",b:["Catalog with size variants per product, plus product search","Shopping cart and Stripe checkout","English and Arabic storefront, optimized for search engines"],o:["A live store serving the US market","A catalog organized into 12 categories"]}},
+ dripart:{tags:["custom","PHP","multi"],nums:null,
+  ar:{p:"شركة تقنية سعودية تقدّم أنظمة إدارية ومالية وأنظمة تذاكر ومواقع وتصميم، وتحتاج منصة تعرض خدماتها وتدير عملاءها.",b:["صفحات الخدمات والأعمال والقطاعات والمدونة والوظائف","تسجيل دخول للعملاء وإدارة المحتوى والعملاء","عربي وإنجليزي مع تبديل اللغة"],o:["موقع شركة منشور بلغتين","لوحة لإدارة المحتوى والعملاء"]},
+  en:{p:"A Saudi tech company offering admin, finance and ticketing systems, websites and design needed a platform to present its services and manage clients.",b:["Pages for services, work, industries, blog and careers","Client login and management of content and clients","Arabic and English with a language switch"],o:["A live company site in two languages","A panel to manage content and clients"]}},
+ titans10:{tags:["custom","PHP"],nums:[["14",{ar:"منطقة بحث",en:"search districts"}]],
+  ar:{p:"طلاب ومغتربو العريش يحتاجون مكاناً واحداً يجمع الغرف والشقق وطلبات شريك السكن، مجاناً.",b:["بحث بالفلاتر: المدينة، الحي، نوع الإعلان، المدة، القرب من الجامعة، والسعر","نشر إعلان بدون حساب، وصفحة لإدارة إعلاناتك","لوحة تحكم للإدارة"],o:["منصة إعلانات مجانية منشورة","تغطية 14 منطقة في البحث"]},
+  en:{p:"Students and expats in Arish need one free place that gathers rooms, apartments and roommate requests.",b:["Filtered search: city, district, listing type, duration, distance to university and price","Post a listing without an account, and a page to manage your listings","Admin dashboard"],o:["A live free listings platform","14 districts covered in search"]}},
+ certified:{tags:["wp","multi"],nums:[["4",{ar:"لغات",en:"languages"}]],
+  ar:{p:"شركة تأجير وبيع وإدارة طائرات خاصة تخدم عملاء في أمريكا والخليج وأوروبا وأفريقيا بأربع لغات.",b:["قالب مخصص بأربع لغات: الإنجليزية والعربية والفرنسية والإسبانية","كتالوج طائرات وطائرات للبيع، وطلب عرض سعر","بوابة دخول للأعضاء"],o:["موقع عالمي منشور بأربع لغات","مسار واضح من الكتالوج إلى طلب العرض"]},
+  en:{p:"A private jet charter, sales and management company serving clients in the US, Gulf, Europe and Africa needed a site in four languages.",b:["Custom theme in four languages: English, Arabic, French and Spanish","Aircraft catalog, aircraft for sale and quote requests","Members login portal"],o:["A live global site in four languages","A clear path from catalog to quote request"]}},
+ masaak:{tags:["wp"],nums:[["+1M",{ar:"زيارة",en:"visits"}]],
+  ar:{p:"أفراد وشركات في الأحساء يحتاجون منصة لعرض الإعلانات العقارية والوصول إلى المشترين.",b:["تصنيفات للعقارات وإعلانات مميزة","حسابات لإضافة عقار وطلب تصوير","إضافة تقييمات مخصصة وصفحات للشركاء"],o:["منصة عقارية نشطة","تجاوزت مليون زيارة"]},
+  en:{p:"Individuals and companies in Al-Ahsa needed a platform to list properties and reach buyers.",b:["Property categories and featured listings","Accounts to add a property and request photography","Custom reviews plugin and partner pages"],o:["An active real-estate platform","Passed one million visits"]}},
+ brilliant:{tags:["wp","multi"],nums:null,
+  ar:{p:"شركة سعودية في الإنشاءات والبنية التحتية وتنظيم الفعاليات تحتاج موقعاً تعريفياً يسهّل التواصل.",b:["صفحات الخدمات ومن نحن والتواصل","نموذج تواصل وزر واتساب","دعم الترجمة عبر TranslatePress"],o:["موقع تعريفي منشور بلغتين"]},
+  en:{p:"A Saudi construction, infrastructure and events company needed an introductory site that makes contact easy.",b:["Services, about and contact pages","Contact form and WhatsApp button","Translation support via TranslatePress"],o:["A live company site in two languages"]}}
+};
+const CS_FILTERS=["all","custom","wp","PHP","Next.js","Stripe","ai","multi"];
+const csLabel=(k,t)=>t["fl_"+k]||k;
+let csFlt="all",csCur="dripup";
+const csVis=()=>P.filter(p=>csFlt==="all"||CS[p.id].tags.includes(csFlt));
+function renderCases(){
+  const t=T[L],list=csVis();
+  if(!list.some(p=>p.id===csCur))csCur=list[0].id;
+  $("#csFilters").innerHTML=CS_FILTERS.map(k=>{const n=k==="all"?P.length:P.filter(p=>CS[p.id].tags.includes(k)).length;
+    return `<button type="button" class="csf" data-f="${k}" aria-pressed="${k===csFlt}">${csLabel(k,t)}<small>${n}</small></button>`}).join("");
+  $("#csList").innerHTML=P.map(p=>`<button type="button" role="listitem" class="cs-row" data-id="${p.id}" aria-current="${p.id===csCur}" ${list.includes(p)?"":"hidden"}>
+    <b>${p[L].t}</b><span class="kind">${t[p.cat]}</span><span class="dom">${p.url}</span></button>`).join("");
+  const p=P.find(x=>x.id===csCur),c=CS[p.id],d=c[L];
+  const nums=c.nums?c.nums.map(n=>`<div><strong>${n[0]}</strong><span>${n[1][L]}</span></div>`).join(""):"";
+  const el=$("#csPanel");
+  el.innerHTML=`<div class="cs-top"><div><span class="kicker">${p.kick}</span><h3>${p[L].t}</h3></div>
+    <a class="cs-visit" href="https://${p.url}/" target="_blank" rel="noopener">${t.visit} <span class="arrow"></span></a></div>
+    ${frame(p).replace(' loading="lazy"','')}
+    ${nums?`<div class="cs-nums">${nums}</div>`:""}
+    <div class="cs-cols">
+      <div><h4>${t.cs_prob}</h4><p>${d.p}</p></div>
+      <div><h4>${t.cs_build}</h4><ul class="feats">${d.b.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+      <div><h4>${t.cs_out}</h4><ul class="feats">${d.o.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+    </div>
+    <div class="cs-foot">${chips(p)}<span class="mono" style="font-size:12px;color:var(--muted)">${t[p.cat]}</span></div>`;
+  el.style.animation="none";el.offsetWidth;el.style.animation="";
+}
+$("#csFilters").addEventListener("click",e=>{const b=e.target.closest(".csf");if(!b)return;csFlt=b.dataset.f;renderCases()});
+$("#csList").addEventListener("click",e=>{const r=e.target.closest(".cs-row");if(!r||r.dataset.id===csCur)return;csCur=r.dataset.id;renderCases()});
+
+/* client reviews: screenshots live in the reviews folder (review-1.webp ... review-7.webp). */
+Object.assign(T.ar,{nav_reviews:"آراء العملاء",rv_t:"آراء العملاء",rv_p:"تقييمات حقيقية من عملاء بعد تسليم المشاريع. اضغط على أي تقييم لتكبيره.",rv_sum:"تقييمات من عملاء حقيقيين",rv_cta:"ابدأ مشروعك"});
+Object.assign(T.en,{nav_reviews:"Reviews",rv_t:"Client reviews",rv_p:"Real reviews from clients after project delivery. Tap any review to enlarge it.",rv_sum:"reviews from real clients",rv_cta:"Start your project"});
+const REV=[
+ {n:"Abdulrahman H.",q:"مبدع وملتزم في المواعيد",ar:"إنشاء متجر ووكومرس احترافي كامل على ووردبريس",en:"A full professional WooCommerce store on WordPress"},
+ {n:"Osama Q.",q:"رائع جدا ومتجاوب حفظك الله",ar:"تصميم وتطوير مواقع ويب بلغات برمجة (frontend + backend)",en:"Web design and development in several languages (frontend + backend)"},
+ {n:"Naser K.",q:"اتقان للعمل ومتميز وسرعه في الرد",ar:"الدعم الشامل لحل مشاكل Kali Linux والشبكات واختبار الاختراق",en:"Full support for Kali Linux and network problems, and penetration testing"},
+ {n:"Naser K.",q:"شكرا لحضرتك مهندس ماشاءالله التزام وعمل متقن ومهاره عاليه",ar:"تصحيح وإصلاح الأكواد البرمجية باحترافية",en:"Professional code fixing and debugging"},
+ {n:"ارينا ا.",q:"محترم وسريع في الانجاز ودقيق في الشغل شكرا جزيلا",ar:"الدعم الشامل لحل مشاكل Kali Linux والشبكات واختبار الاختراق",en:"Full support for Kali Linux and network problems, and penetration testing"},
+ {n:"محمد م.",q:"شكراً لك تم تسليم المشروع قبل الموعد",ar:"تصحيح وإصلاح الأكواد البرمجية باحترافية",en:"Professional code fixing and debugging"},
+ {n:"Naser K.",q:"مهندس متميز ماشاءالله اتقان وانجاز سريع مرونه في التعامل",ar:"إنشاء موقع ووردبريس باحترافية",en:"Professional WordPress website creation"}
+];
+function renderReviews(){
+  const t=T[L];
+  $("#revGrid").innerHTML=REV.map((r,i)=>`<figure class="rv-card">
+    <button type="button" class="rv-open" data-i="${i}" aria-label="${r.n}: ${r.q}"><img src="reviews/review-${i+1}.webp" alt="${r.n}: ${r.q}" loading="lazy"></button>
+    <figcaption class="rv-cap"><b><bdi>${r.n}</bdi></b><span>${r[L]}</span></figcaption></figure>`).join("")+
+  `<div class="rv-card rv-sum"><strong>${REV.length}</strong><p>${t.rv_sum}</p><a class="btn" href="https://wa.me/201121599368" target="_blank" rel="noopener"><span>${t.rv_cta}</span><span class="arrow"></span></a></div>`;
+}
+$("#revGrid").addEventListener("click",e=>{const b=e.target.closest(".rv-open");if(!b)return;const i=+b.dataset.i;
+  $("#revBig").src=`reviews/review-${i+1}.webp`;$("#revBig").alt=REV[i].n+": "+REV[i].q;$("#revDlg").showModal()});
+$("#revClose").onclick=()=>$("#revDlg").close();
+$("#revDlg").addEventListener("click",e=>{if(e.target===$("#revDlg"))$("#revDlg").close()});
+
+render();
+</script>
+</body></html>
